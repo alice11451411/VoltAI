@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bolt, MapPin, Leaf, MessageCircle, Languages } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
+import { NotificationBell } from "@/components/layout/notification-bell";
 
 const links = [
   { href: "/dashboard", labelKey: "nav.dashboard" as const, icon: Bolt },
@@ -63,6 +64,7 @@ export function Navbar() {
             <Languages className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t("lang.en")} / {t("lang.zh")}</span>
           </button>
+          <NotificationBell />
           <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#4CAF50]/10 px-3 py-1 text-xs font-medium text-[#4CAF50]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4CAF50] animate-pulse" />
             {t("nav.systemOnline")}

@@ -11,6 +11,10 @@ export const translations = {
     "nav.assistant": "AI Assistant",
     "nav.systemOnline": "System Online",
 
+    // Notifications
+    "notifications.title": "Notifications",
+    "notifications.markAllRead": "Mark all as read",
+
     // Landing
     "landing.hero.line1": "Powering the Middle East's",
     "landing.hero.line2": "EV Future with AI",
@@ -159,6 +163,10 @@ export const translations = {
     "nav.carbon": "碳积分中心",
     "nav.assistant": "AI 助手",
     "nav.systemOnline": "系统运行中",
+
+    // Notifications
+    "notifications.title": "通知",
+    "notifications.markAllRead": "全部已读",
 
     // Landing
     "landing.hero.line1": "用 AI 驱动",

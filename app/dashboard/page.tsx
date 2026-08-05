@@ -51,6 +51,33 @@ export default function DashboardPage() {
     setRevenueData(generateRevenueData());
   }, []);
 
+  // ── Live data ticking ────────────────────────────────────────────
+  useEffect(() => {
+    if (!stats) return;
+    const interval = setInterval(() => {
+      setStats(prev => {
+        if (!prev) return prev;
+        const addedKwh = Math.round(Math.random() * 12 + 3);
+        const newKwh = prev.dailyKwh + addedKwh;
+        const newRevenue = prev.dailyRevenue + Math.round(Math.random() * 6 + 2);
+        const newCo2 = (newKwh * 0.5) / 1000;
+        const chargerChange = Math.random() > 0.9 ? (Math.random() > 0.5 ? 1 : -1) : 0;
+        const newChargers = Math.min(
+          prev.totalStations * 8,
+          Math.max(0, prev.activeChargers + chargerChange),
+        );
+        return {
+          ...prev,
+          dailyKwh: newKwh,
+          dailyRevenue: newRevenue,
+          co2Offset: +newCo2.toFixed(2),
+          activeChargers: newChargers,
+        };
+      });
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [stats]);
+
   const displayStations = stations.slice(0, 8);
 
   function utilizationBarColor(v: number) {
@@ -68,10 +95,10 @@ export default function DashboardPage() {
         </h1>
         <div className="inline-flex items-center gap-2 rounded-full bg-[#81C784]/15 px-4 py-1.5 text-sm font-medium text-[#4CAF50]">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4CAF50] opacity-75" />
+            <span className="absolute inline-flex h-full w-full animate-pulse rounded-full bg-[#4CAF50] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4CAF50]" />
           </span>
-          {t("dashboard.badge")}
+          Live
         </div>
       </div>
 
