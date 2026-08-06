@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, Fragment } from "react";
 import Link from "next/link";
 import {
   Leaf,
@@ -12,6 +12,11 @@ import {
   Info,
   ArrowRight,
   Zap,
+  Car,
+  Home,
+  Sparkles,
+  BarChart3,
+  ShieldCheck,
 } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
 import {
@@ -57,6 +62,44 @@ const QA_ITEMS = [
   },
 ];
 
+const FLOW_STEPS = [
+  {
+    icon: Zap,
+    titleKey: "carbon.flow.step1.title" as const,
+    descKey: "carbon.flow.step1.desc" as const,
+    bg: "bg-[#F5A623]/10",
+    iconColor: "text-[#F5A623]",
+  },
+  {
+    icon: BarChart3,
+    titleKey: "carbon.flow.step2.title" as const,
+    descKey: "carbon.flow.step2.desc" as const,
+    bg: "bg-[#2196F3]/10",
+    iconColor: "text-[#2196F3]",
+  },
+  {
+    icon: Calculator,
+    titleKey: "carbon.flow.step3.title" as const,
+    descKey: "carbon.flow.step3.desc" as const,
+    bg: "bg-[#4CAF50]/10",
+    iconColor: "text-[#4CAF50]",
+  },
+  {
+    icon: ShieldCheck,
+    titleKey: "carbon.flow.step4.title" as const,
+    descKey: "carbon.flow.step4.desc" as const,
+    bg: "bg-[#4CAF50]/10",
+    iconColor: "text-[#4CAF50]",
+  },
+  {
+    icon: DollarSign,
+    titleKey: "carbon.flow.step5.title" as const,
+    descKey: "carbon.flow.step5.desc" as const,
+    bg: "bg-[#4CAF50]/10",
+    iconColor: "text-[#4CAF50]",
+  },
+];
+
 // ---------------------------------------------------------------------------
 // Page component
 // ---------------------------------------------------------------------------
@@ -77,6 +120,16 @@ export default function CarbonPage() {
 
   const treesEquivalent = useMemo(
     () => Math.round(co2Offset * 50),
+    [co2Offset]
+  );
+
+  const carKm = useMemo(
+    () => Math.round(co2Offset * 4000),
+    [co2Offset]
+  );
+
+  const households = useMemo(
+    () => Math.round(co2Offset * 0.8),
     [co2Offset]
   );
 
@@ -251,6 +304,16 @@ export default function CarbonPage() {
                   {t("carbon.calculator.trees", { trees: treesEquivalent })}
                 </span>
               </p>
+              <div className="mt-2 flex flex-col items-center gap-1 text-xs text-[#757575]">
+                <span className="inline-flex items-center gap-1">
+                  <Car className="w-3.5 h-3.5 text-[#81C784]" />
+                  {t("carbon.equivalent.car", { km: formatNumber(carKm) })}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Home className="w-3.5 h-3.5 text-[#81C784]" />
+                  {t("carbon.equivalent.home", { households })}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -411,6 +474,61 @@ export default function CarbonPage() {
             </p>
           </div>
         )}
+      </section>
+
+      {/* ============================================================= */}
+      {/* Your Path to Carbon Revenue                                    */}
+      {/* ============================================================= */}
+      <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-[#81C784]/10 mb-10 stagger">
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-10 h-10 rounded-xl bg-[#4CAF50]/10 flex items-center justify-center text-[#4CAF50]">
+            <Sparkles className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-[#1C1C1C]">
+              {t("carbon.flow.title")}
+            </h2>
+            <p className="text-sm text-[#757575] mt-0.5">
+              {t("carbon.flow.subtitle")}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3 md:gap-1">
+          {FLOW_STEPS.map((step, i) => {
+            const Icon = step.icon;
+            return (
+              <Fragment key={step.titleKey}>
+                {/* Node */}
+                <div className="flex flex-col items-center text-center gap-2 flex-shrink-0">
+                  <div
+                    className={`w-12 h-12 rounded-full ${step.bg} flex items-center justify-center transition-shadow ${
+                      i === FLOW_STEPS.length - 1 ? "animate-pulse shadow-sm shadow-[#4CAF50]/20" : ""
+                    }`}
+                  >
+                    <Icon className={`w-5 h-5 ${step.iconColor}`} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-[#1C1C1C]">
+                      {t(step.titleKey)}
+                    </p>
+                    <p className="text-xs text-[#757575] max-w-[140px] leading-relaxed">
+                      {t(step.descKey)}
+                    </p>
+                  </div>
+                </div>
+                {/* Arrow (between nodes, not after last) */}
+                {i < FLOW_STEPS.length - 1 && (
+                  <ArrowRight className="w-5 h-5 text-[#81C784] flex-shrink-0 rotate-90 md:rotate-0" />
+                )}
+              </Fragment>
+            );
+          })}
+        </div>
+
+        <p className="mt-8 text-center text-xs text-[#757575]">
+          {t("carbon.flow.footer")}
+        </p>
       </section>
 
       {/* ============================================================= */}

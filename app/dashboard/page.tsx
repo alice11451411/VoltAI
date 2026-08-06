@@ -200,6 +200,11 @@ export default function DashboardPage() {
             {stats ? formatCO2(stats.co2Offset) : "—"}
           </div>
           <div className="mt-1 text-sm text-[#757575]">{t("dashboard.stats.today")}</div>
+          {stats && (
+            <div className="mt-0.5 text-xs text-[#81C784]">
+              {t("dashboard.co2.equivalent", { trees: Math.round(stats.co2Offset * 50) })}
+            </div>
+          )}
         </div>
       </div>
 
