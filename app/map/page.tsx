@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
   MapPin,
@@ -12,7 +13,7 @@ import {
   Globe,
   Wifi,
 } from "lucide-react";
-import { generateStations, type Station } from "@/lib/data/mock";
+import { generateStations, getCityName, getCountryName, getStationDisplayName, type Station } from "@/lib/data/mock";
 import { useT } from "@/lib/i18n/context";
 
 // Dynamically import react-leaflet components (Leaflet needs browser APIs)
@@ -30,6 +31,52 @@ const CircleMarker = dynamic(
 );
 const Popup = dynamic(
   () => import("react-leaflet").then((m) => m.Popup),
+  { ssr: false }
+);
+
+// Dynamically import a controller that uses useMap() to fly to a station
+const MapController = dynamic(
+  () =>
+    import("react-leaflet").then((m) => {
+      function FlyToStation({
+        stationId,
+        stations,
+      }: {
+        stationId: string | null;
+        stations: Station[];
+      }) {
+        const map = m.useMap();
+        const hasFlownRef = useRef(false);
+
+        useEffect(() => {
+          if (!stationId) return;
+          if (hasFlownRef.current) return;
+          const station = stations.find((s) => s.id === stationId);
+          if (!station) return;
+
+          hasFlownRef.current = true;
+          map.flyTo([station.lat, station.lng], 13, { duration: 1.5 });
+
+          // Open popup after fly animation completes
+          setTimeout(() => {
+            map.eachLayer((layer: any) => {
+              if (layer.getLatLng) {
+                const ll = layer.getLatLng();
+                if (
+                  Math.abs(ll.lat - station.lat) < 0.0001 &&
+                  Math.abs(ll.lng - station.lng) < 0.0001
+                ) {
+                  layer.openPopup();
+                }
+              }
+            });
+          }, 1800);
+        }, [stationId, stations, map]);
+
+        return null;
+      }
+      return FlyToStation;
+    }),
   { ssr: false }
 );
 
@@ -73,7 +120,7 @@ function StatusBadge({ status }: { status: Station["status"] }) {
   );
 }
 
-function StationMarkers({ stations, t }: { stations: Station[]; t: (key: string) => string }) {
+function StationMarkers({ stations, t, locale }: { stations: Station[]; t: (key: string) => string; locale: string }) {
   if (typeof window === "undefined") return null;
 
   return (
@@ -91,9 +138,9 @@ function StationMarkers({ stations, t }: { stations: Station[]; t: (key: string)
         >
           <Popup>
             <div className="min-w-[200px] font-sans text-sm">
-              <h3 className="font-semibold text-[#1C1C1C]">{station.name}</h3>
+              <h3 className="font-semibold text-[#1C1C1C]">{getStationDisplayName(station, locale)}</h3>
               <p className="text-[#757575] text-xs mt-0.5">
-                {station.city}, {station.country}
+                {getCityName(station.city, locale)}, {getCountryName(station.country, locale)}
               </p>
               <div className="mt-2">
                 <StatusBadge status={station.status} />
@@ -110,7 +157,7 @@ function StationMarkers({ stations, t }: { stations: Station[]; t: (key: string)
                 <div className="flex justify-between">
                   <span className="text-[#757575]">{t("map.popup.activeChargers")}</span>
                   <span className="font-medium">
-                    {station.activeChargers}/{station.chargers}
+                    {station.activeChargers}/{station.totalChargers}
                   </span>
                 </div>
               </div>
@@ -136,22 +183,22 @@ function MapLoading() {
 
 const RECOMMENDATIONS = [
   {
-    cityKey: "map.recommendation.city1" as const,
-    countryKey: "map.recommendation.country1" as const,
+    city: "Al Khobar",
+    country: "Saudi Arabia",
     score: 92,
     reasonKey: "map.recommendation.reason1" as const,
     demand: "~450 charges/day",
   },
   {
-    cityKey: "map.recommendation.city2" as const,
-    countryKey: "map.recommendation.country2" as const,
+    city: "Fujairah",
+    country: "UAE",
     score: 87,
     reasonKey: "map.recommendation.reason2" as const,
     demand: "~380 charges/day",
   },
   {
-    cityKey: "map.recommendation.city3" as const,
-    countryKey: "map.recommendation.country3" as const,
+    city: "Salalah",
+    country: "Oman",
     score: 81,
     reasonKey: "map.recommendation.reason3" as const,
     demand: "~320 charges/day",
@@ -165,7 +212,9 @@ function scoreColor(score: number): string {
 }
 
 export default function MapPage() {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const searchParams = useSearchParams();
+  const highlightStationId = searchParams?.get("station") ?? null;
   const [stations] = useState<Station[]>(() => generateStations());
   const [mounted, setMounted] = useState(false);
 
@@ -195,7 +244,8 @@ export default function MapPage() {
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            <StationMarkers stations={stations} t={t} />
+            <StationMarkers stations={stations} t={t} locale={locale} />
+            <MapController stationId={highlightStationId} stations={stations} />
           </MapContainer>
         ) : (
           <MapLoading />
@@ -227,15 +277,15 @@ export default function MapPage() {
           <div className="space-y-3">
             {RECOMMENDATIONS.map((rec, i) => (
               <div
-                key={rec.cityKey}
+                key={rec.city}
                 className="rounded-xl border border-[#81C784]/10 bg-[#FFFDF5] p-4"
               >
                 <div className="mb-2 flex items-start justify-between">
                   <div>
                     <h3 className="text-sm font-semibold text-[#1C1C1C]">
-                      {t(rec.cityKey)}
+                      {getCityName(rec.city, locale)}
                     </h3>
-                    <p className="text-xs text-[#757575]">{t(rec.countryKey)}</p>
+                    <p className="text-xs text-[#757575]">{getCountryName(rec.country, locale)}</p>
                   </div>
                   <span
                     className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-bold"

@@ -93,6 +93,18 @@ function getDemoConversation(persona: Persona, locale: "en" | "zh"): Message[] {
             ? "**动态定价建议（今日）：**\n\n基于 AI 对电网需求、竞品定价和天气模式的分析：\n- 高峰时段 (14:00-20:00)：**$0.42/kWh**（较昨日 +8%）\n- 低谷时段 (00:00-06:00)：**$0.28/kWh**（较昨日 -5%）\n\n建议：在 10:00-14:00 提供 15% 折扣以平滑高峰前需求曲线。预计营收影响：+$340/天。"
             : "**Dynamic Pricing Recommendation (Today):**\n\nBased on AI analysis of grid demand, competitor pricing, and weather patterns:\n- Peak hours (14:00-20:00): **$0.42/kWh** (+8% vs yesterday)\n- Off-peak (00:00-06:00): **$0.28/kWh** (-5% vs yesterday)\n\nRecommendation: Offer a 15% discount during 10:00-14:00 to smooth the pre-peak demand curve. Estimated revenue impact: +$340/day.",
         },
+        {
+          role: "user",
+          content: isZh
+            ? "给我一份充电网络的表现总结"
+            : "Give me a performance summary of my network",
+        },
+        {
+          role: "assistant",
+          content: isZh
+            ? "**VoltAI 充电网络汇总报告**\n\n**整体表现：**\n- 12 个充电站覆盖 4 个国家，48 个活跃充电桩\n- 网络利用率：72.4%（较上周 ↑ 3.2%）\n- 今日营收：$4,280（较昨日 +12%）\n\n**最佳表现站：**\n1. 迪拜商务园站 — 87% 利用率，$520 营收\n2. 利雅得机场站 — 84% 利用率，$495 营收\n3. 阿布扎比购物中心站 — 81% 利用率，$460 营收\n\n**碳积分：** 月减排量 12.6 吨 CO₂，潜在收益 $189（Saudi GEM）\n\n**AI 建议：** 迪拜站高峰定价上调 5%，多哈站提供低谷折扣以提升利用率。"
+            : "**VoltAI Network Summary Report**\n\n**Overall Performance:**\n- 12 stations across 4 countries, 48 active chargers\n- Network utilization: 72.4% (↑ 3.2% vs last week)\n- Daily revenue: $4,280 (+12% vs yesterday)\n\n**Top Performers:**\n1. Dubai Business Park — 87% utilization, $520 revenue\n2. Riyadh Airport — 84% utilization, $495 revenue\n3. Abu Dhabi Shopping Mall — 81% utilization, $460 revenue\n\n**Carbon Credits:** Monthly CO₂ offset 12.6 tons, potential revenue $189 (Saudi GEM)\n\n**AI Recommendations:** Raise peak pricing at Dubai by 5%, offer off-peak discount at Doha to boost utilization.",
+        },
       ];
     case "investor":
       return [
@@ -107,6 +119,18 @@ function getDemoConversation(persona: Persona, locale: "en" | "zh"): Message[] {
           content: isZh
             ? "**碳积分分析：**\n\n您的充电网络本月已减排 **12.6 吨** CO₂。按当前市场价格：\n\n| 标准 | 价格/吨 | 您的收益 |\n|----------|-----------|-------------|\n| EU-ETS | $78.00 | $982.80 |\n| VCS | $8.20 | $103.32 |\n| Gold Standard | $12.50 | $157.50 |\n| Saudi GEM | $15.00 | $189.00 |\n\n**建议：** 注册沙特 GEM 获取即时国内收益，同时准备 VCS 文件进入全球自愿碳市场。"
             : "**Carbon Credit Analysis:**\n\nYour network has offset **12.6 metric tons** of CO₂ this month. At current market rates:\n\n| Standard | Price/Ton | Your Revenue |\n|----------|-----------|-------------|\n| EU-ETS | $78.00 | $982.80 |\n| VCS | $8.20 | $103.32 |\n| Gold Standard | $12.50 | $157.50 |\n| Saudi GEM | $15.00 | $189.00 |\n\n**Recommendation:** Register under Saudi GEM for immediate domestic benefits, and prepare documentation for VCS to access global voluntary markets.",
+        },
+        {
+          role: "user",
+          content: isZh
+            ? "我这个月的碳收益潜力是多少？"
+            : "What's my carbon revenue potential this month?",
+        },
+        {
+          role: "assistant",
+          content: isZh
+            ? "**本月碳收益潜力分析**\n\n基于您当前 12.6 吨月减排量：\n\n| 碳标准 | 月收益 | 年化收益 | 状态 |\n|--------|--------|----------|------|\n| Saudi GEM | $189.00 | $2,268.00 | 推荐优先注册 |\n| Gold Standard | $157.50 | $1,890.00 | 需提交 SDG 报告 |\n| VCS | $103.32 | $1,239.84 | 全球通用 |\n\n**战略建议：** 立即注册沙特 GEM 以获取最高国内收益（与沙特 Vision 2030 对齐），同时准备 VCS 文件以进入全球市场。预计到 2027 年碳价上涨 30-50% 后，年收益可增至 $3,500+。"
+            : "**Monthly Carbon Revenue Potential Analysis**\n\nBased on your current 12.6-ton monthly offset:\n\n| Carbon Standard | Monthly | Annualized | Status |\n|----------------|---------|------------|--------|\n| Saudi GEM | $189.00 | $2,268.00 | Register first |\n| Gold Standard | $157.50 | $1,890.00 | Requires SDG report |\n| VCS | $103.32 | $1,239.84 | Globally accepted |\n\n**Strategic Guidance:** Register under Saudi GEM immediately for the highest domestic return (aligned with Vision 2030), while preparing VCS documentation for global market access. With projected 30-50% carbon price increase by 2027, annual revenue could exceed $3,500.",
         },
       ];
   }
@@ -154,6 +178,17 @@ function getFallbackResponse(userMessage: string, locale: "en" | "zh"): string {
     return isZh
       ? "**维护警报：**\n\nAI 预测性维护已标记 2 个充电站：\n\n1. **多哈购物中心 (ST-005)** — 3 号充电桩温度异常。建议 48 小时内检查。\n2. **吉达机场 (ST-006)** — 电缆磨损指标 72%。请在下一个维护窗口内安排更换。\n\n整体设备健康度：94% — 良好。"
       : "**Maintenance Alert:**\n\nAI predictive maintenance has flagged 2 stations:\n\n1. **Doha Shopping Mall (ST-005)** — Charger #3 temperature anomaly detected. Recommend inspection within 48 hours.\n2. **Jeddah Airport (ST-006)** — Cable wear indicator at 72%. Schedule replacement in next maintenance window.\n\nOverall fleet health: 94% — Good standing.";
+  }
+  if (
+    msg.includes("report") ||
+    msg.includes("summary") ||
+    msg.includes("overview") ||
+    msg.includes("报表") ||
+    msg.includes("总结")
+  ) {
+    return isZh
+      ? "**VoltAI 充电网络汇总报告**\n\n**整体表现：**\n- 12 个充电站覆盖 4 个国家，48 个活跃充电桩\n- 网络利用率：72.4%（较上周 ↑ 3.2%）\n- 今日营收：$4,280（较昨日 +12%）\n\n**最佳表现站：**\n1. 迪拜商务园站 — 87% 利用率，$520 营收\n2. 利雅得机场站 — 84% 利用率，$495 营收\n3. 阿布扎比购物中心站 — 81% 利用率，$460 营收\n\n**需关注：**\n- 多哈商务园站：38% 利用率，建议促销定价\n- 科威特城机场站：3 号桩温度波动，建议检查\n\n**碳积分：**\n- 月减排量：12.6 吨 CO₂\n- 潜在收益：$189（沙特 GEM）或 $157.50（Gold Standard）\n- 建议：注册沙特 GEM 获取国内收益\n\n**AI 优化建议：**\n1. 迪拜站高峰定价上调 5%——需求超过容量\n2. 多哈站提供低谷折扣以提升利用率\n3. 48 小时内安排科威特城 ST-008 3 号桩维护"
+      : "**VoltAI Network Summary Report**\n\n**Overall Performance:**\n- 12 stations across 4 countries, 48 active chargers\n- Network utilization: 72.4% (↑ 3.2% vs last week)\n- Daily revenue: $4,280 (+12% vs yesterday)\n\n**Top Performers:**\n1. Dubai Business Park — 87% utilization, $520 revenue\n2. Riyadh Airport — 84% utilization, $495 revenue\n3. Abu Dhabi Shopping Mall — 81% utilization, $460 revenue\n\n**Needs Attention:**\n- Doha Business Park: 38% utilization, consider promotional pricing\n- Kuwait City Airport: Charger #3 shows temperature fluctuation, recommend inspection\n\n**Carbon Credits:**\n- Monthly CO₂ offset: 12.6 tons\n- Potential revenue: $189 (Saudi GEM) or $157.50 (Gold Standard)\n- Recommendation: Register under Saudi GEM for domestic benefits\n\n**AI Recommendations:**\n1. Raise peak pricing at Dubai stations by 5% — demand exceeds capacity\n2. Offer off-peak discount at Doha to boost utilization\n3. Schedule maintenance for Kuwait City ST-008 Charger #3 within 48 hours";
   }
   return isZh
     ? "我是 Qudra AI，您的 VoltAI 运营助手。有什么可以帮您的？"
@@ -304,15 +339,24 @@ export default function AssistantPage() {
     investor: t("assistant.persona.investor"),
   };
 
-  const quickActions: string[] = [
-    t("assistant.quick.findStation"),
-    t("assistant.quick.pricing"),
-    t("assistant.quick.carbon"),
-    t("assistant.quick.maintenance"),
+  const quickActionKeys = [
+    "assistant.quick.findStation",
+    "assistant.quick.pricing",
+    "assistant.quick.carbon",
+    "assistant.quick.maintenance",
+    "assistant.quick.report",
   ];
 
-  const handleQuickAction = (action: string) => {
-    setInput(action);
+  const handleQuickAction = (actionKey: string) => {
+    if (actionKey === "assistant.quick.report") {
+      setInput(
+        locale === "zh"
+          ? "生成充电网络汇总报告"
+          : "Generate a network summary report",
+      );
+    } else {
+      setInput(t(actionKey));
+    }
     inputRef.current?.focus();
   };
 
@@ -513,13 +557,13 @@ export default function AssistantPage() {
         {/* Quick action chips + Input area — sticky on mobile */}
         <div className="sticky bottom-0 bg-white/95 backdrop-blur-sm -mx-4 sm:-mx-6 px-4 sm:px-6 pt-3 pb-1 -mb-1">
           <div className="flex gap-2 mb-3 flex-wrap">
-            {quickActions.map((action) => (
+            {quickActionKeys.map((actionKey) => (
               <button
-                key={action}
-                onClick={() => handleQuickAction(action)}
+                key={actionKey}
+                onClick={() => handleQuickAction(actionKey)}
                 className="px-3.5 py-1.5 text-xs font-medium rounded-full border border-[#81C784]/30 bg-white text-[#757575] hover:bg-[#4CAF50]/5 hover:text-[#4CAF50] hover:border-[#4CAF50]/40 transition-colors"
               >
-                {action}
+                {t(actionKey)}
               </button>
             ))}
           </div>

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bolt, MapPin, Leaf, MessageCircle, Languages } from "lucide-react";
+import { Bolt, BarChart3, MapPin, Leaf, MessageCircle, Languages } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
 import { NotificationBell } from "@/components/layout/notification-bell";
 
 const links = [
   { href: "/dashboard", labelKey: "nav.dashboard" as const, icon: Bolt },
+  { href: "/analytics", labelKey: "nav.analytics" as const, icon: BarChart3 },
   { href: "/map", labelKey: "nav.map" as const, icon: MapPin },
   { href: "/carbon", labelKey: "nav.carbon" as const, icon: Leaf },
   { href: "/assistant", labelKey: "nav.assistant" as const, icon: MessageCircle },

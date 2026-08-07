@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Leaf,
   Calculator,
-  TrendingUp,
   Globe,
   DollarSign,
   ChevronDown,
@@ -55,11 +54,6 @@ const QA_ITEMS = [
     answerKey: "carbon.advisor.q2a" as const,
     choiceKey: "carbon.advisor.q2Choice" as const,
   },
-  {
-    questionKey: "carbon.advisor.q3" as const,
-    answerKey: "carbon.advisor.q3a" as const,
-    choiceKey: "carbon.advisor.q3Choice" as const,
-  },
 ];
 
 const FLOW_STEPS = [
@@ -108,7 +102,6 @@ export default function CarbonPage() {
   const { t } = useT();
   const [kWh, setKWh] = useState(15000);
   const [country, setCountry] = useState("Saudi Arabia");
-  const [showMarketCompare, setShowMarketCompare] = useState(false);
   const [expandedQA, setExpandedQA] = useState<number | null>(null);
 
   /* ---- derived values ------------------------------------------------ */
@@ -147,18 +140,6 @@ export default function CarbonPage() {
     if (eligible.length === 0) return 0;
     return Math.max(...eligible.map((s) => s.revenue));
   }, [revenueEstimates]);
-
-  const marketComparisons = useMemo(
-    () =>
-      Object.entries(EMISSION_FACTORS)
-        .map(([name, factor]) => {
-          const offset = calcCarbonOffset(10000, name);
-          const vcsRevenue = calcRevenue(offset, 8.2);
-          return { name, factor, offset, vcsRevenue };
-        })
-        .sort((a, b) => b.factor - a.factor),
-    []
-  );
 
   /* ---- handlers ------------------------------------------------------ */
 
@@ -375,105 +356,6 @@ export default function CarbonPage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* ============================================================= */}
-      {/* Market Simulator                                              */}
-      {/* ============================================================= */}
-      <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-[#81C784]/10 mb-10 stagger">
-        <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F5A623]/10 flex items-center justify-center text-[#F5A623]">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-semibold text-[#1C1C1C]">
-                {t("carbon.whatif.title")}
-              </h2>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowMarketCompare((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors border"
-            style={{
-              backgroundColor: showMarketCompare ? "#4CAF50" : "#FFFFFF",
-              color: showMarketCompare ? "#FFFFFF" : "#4CAF50",
-              borderColor: showMarketCompare ? "#4CAF50" : "#81C784",
-            }}
-          >
-            {showMarketCompare ? t("carbon.whatif.close") : t("carbon.whatif.toggle")}
-            <ArrowRight
-              className={`w-4 h-4 transition-transform duration-200 ${
-                showMarketCompare ? "rotate-90" : ""
-              }`}
-            />
-          </button>
-        </div>
-
-        {/* Comparison table */}
-        {showMarketCompare && (
-          <div className="mt-6 overflow-x-auto animate-fade-in">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-[#81C784]/20 text-left">
-                  <th className="pb-3 font-semibold text-[#1C1C1C]">
-                    {t("carbon.whatif.country")}
-                  </th>
-                  <th className="pb-3 font-semibold text-[#1C1C1C]">
-                    {t("carbon.whatif.factor")}
-                  </th>
-                  <th className="pb-3 font-semibold text-[#1C1C1C]">
-                    {t("carbon.whatif.co2")}
-                  </th>
-                  <th className="pb-3 font-semibold text-[#1C1C1C]">
-                    {t("carbon.whatif.revenue")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {marketComparisons.map((m) => {
-                  const isSA = m.name === "Saudi Arabia";
-                  return (
-                    <tr
-                      key={m.name}
-                      className={`border-b border-[#81C784]/5 ${
-                        isSA ? "bg-[#FFF8E7]/60" : ""
-                      }`}
-                    >
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`font-medium ${
-                            isSA ? "text-[#F5A623]" : "text-[#1C1C1C]"
-                          }`}
-                        >
-                          {m.name}
-                        </span>
-                        {isSA && (
-                          <span className="ml-2 inline-block text-[10px] font-semibold bg-[#F5A623]/15 text-[#F5A623] px-1.5 py-0.5 rounded">
-                            {t("carbon.whatif.highest")}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3 pr-4 text-[#1C1C1C] font-mono">
-                        {m.factor.toFixed(2)}
-                      </td>
-                      <td className="py-3 pr-4 text-[#1C1C1C] font-mono">
-                        {m.offset.toFixed(2)} t
-                      </td>
-                      <td className="py-3 text-[#4CAF50] font-semibold">
-                        {formatCurrency(m.vcsRevenue)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            <p className="mt-4 text-xs text-[#757575]">
-              {t("carbon.disclaimer")}
-            </p>
-          </div>
-        )}
       </section>
 
       {/* ============================================================= */}
