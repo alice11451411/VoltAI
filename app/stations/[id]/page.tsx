@@ -6,15 +6,6 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
-  Zap,
-  DollarSign,
-  Leaf,
-  BarChart3,
-  Thermometer,
-  Clock,
-  Wrench,
-  TrendingUp,
-  Activity,
 } from "lucide-react";
 import {
   generateStations,
@@ -177,7 +168,7 @@ export default function StationDetailPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* Back Button + Header */}
       <div className="mb-6">
         <Link
@@ -222,172 +213,44 @@ export default function StationDetailPage() {
         <h2 className="text-base font-semibold text-[#1C1C1C] mb-4">
           {t("station.metrics.title")}
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {/* Total Chargers */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="text-xs text-[#757575] mb-1">
-              {t("station.metrics.chargers")}
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {station.totalChargers}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Daily Revenue */}
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.dailyRevenue")}</div>
+            <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{formatCurrency(station.dailyRevenue)}</div>
+          </div>
+
+          {/* Daily kWh */}
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.dailyKwh")}</div>
+            <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{formatNumber(station.dailyKwh)}</div>
+          </div>
+
+          {/* Utilization */}
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.utilization")}</div>
+            <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{station.utilization}%</div>
+            <div className="h-2 w-full rounded-full bg-gray-100 overflow-hidden mt-2">
+              <div className="h-full rounded-full" style={{ width: `${station.utilization}%`, background: "linear-gradient(90deg, #4CAF50, #81C784)" }} />
             </div>
           </div>
 
           {/* Active Chargers */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="text-xs text-[#757575] mb-1">
-              {t("station.metrics.active")}
-            </div>
-            <div className="text-xl font-bold text-[#4CAF50] tabular-nums">
-              {station.activeChargers}
-            </div>
-          </div>
-
-          {/* Daily Revenue */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <DollarSign className="h-3 w-3 text-[#81C784]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.dailyRevenue")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {formatCurrency(station.dailyRevenue)}
-            </div>
-          </div>
-
-          {/* Daily kWh */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Zap className="h-3 w-3 text-[#F5A623]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.dailyKwh")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {formatNumber(station.dailyKwh)}
-            </div>
-          </div>
-
-          {/* Utilization */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <BarChart3 className="h-3 w-3 text-[#F5A623]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.utilization")}
-              </span>
-            </div>
-            <div className="flex items-end gap-1.5">
-              <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-                {station.utilization}%
-              </div>
-              <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden mb-1.5">
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${station.utilization}%`,
-                    background: "linear-gradient(90deg, #4CAF50, #81C784)",
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Avg Session Duration */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Clock className="h-3 w-3 text-[#2196F3]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.avgSession")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {avgSessionDuration}{" "}
-              <span className="text-sm font-normal text-[#757575]">
-                {t("station.metrics.min")}
-              </span>
-            </div>
-          </div>
-
-          {/* Peak Hour */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <TrendingUp className="h-3 w-3 text-[#F5A623]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.peakHour")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {peakHour}
-            </div>
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.active")}</div>
+            <div className="text-2xl font-bold text-[#4CAF50] tabular-nums">{station.activeChargers}</div>
           </div>
 
           {/* CO2 Offset */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Leaf className="h-3 w-3 text-[#4CAF50]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.co2Offset")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#4CAF50] tabular-nums">
-              {formatCO2(co2Offset)}
-            </div>
-          </div>
-
-          {/* Revenue/kWh */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Activity className="h-3 w-3 text-[#9C27B0]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.revenuePerKwh")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {revenuePerKwh}
-            </div>
-          </div>
-
-          {/* Avg Temperature */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Thermometer className="h-3 w-3 text-[#FF5722]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.avgTemp")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {avgTemp}°C
-            </div>
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.co2Offset")}</div>
+            <div className="text-2xl font-bold text-[#4CAF50] tabular-nums">{formatCO2(co2Offset)}</div>
           </div>
 
           {/* Sessions Today */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Zap className="h-3 w-3 text-[#2196F3]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.sessionsToday")}
-              </span>
-            </div>
-            <div className="text-xl font-bold text-[#1C1C1C] tabular-nums">
-              {totalSessionsToday}
-            </div>
-          </div>
-
-          {/* Last Maintenance */}
-          <div className="bg-white rounded-xl p-4 shadow-sm border border-[#81C784]/10">
-            <div className="flex items-center gap-1.5 mb-1">
-              <Wrench className="h-3 w-3 text-[#757575]" />
-              <span className="text-xs text-[#757575]">
-                {t("station.metrics.lastMaintenance")}
-              </span>
-            </div>
-            <div className="text-sm font-semibold text-[#1C1C1C] tabular-nums">
-              {new Date(lastMaintenance).toLocaleDateString(
-                locale === "zh" ? "zh-CN" : "en-US",
-                { month: "short", day: "numeric" },
-              )}
-            </div>
+          <div className="bg-white rounded-xl p-5 shadow-sm">
+            <div className="text-xs font-medium text-[#757575] mb-3">{t("station.metrics.sessionsToday")}</div>
+            <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{totalSessionsToday}</div>
           </div>
         </div>
       </div>
@@ -401,7 +264,7 @@ export default function StationDetailPage() {
           {chargers.map((c) => (
             <div
               key={c.id}
-              className={`bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-[#81C784]/10 border-l-4 ${chargerBorderColor(c.status)}`}
+              className={`bg-white rounded-xl p-3 shadow-sm border border-[#81C784]/10 border-l-4 ${chargerBorderColor(c.status)}`}
             >
               {/* Header row: ID + Status dot */}
               <div className="flex items-center justify-between mb-3">
@@ -574,7 +437,7 @@ export default function StationDetailPage() {
                   {formatCurrency(electricityRevenue)}
                 </span>
               </div>
-              <div className="h-3 w-full rounded-full bg-gray-100 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -599,7 +462,7 @@ export default function StationDetailPage() {
                   {formatCurrency(serviceFees)}
                 </span>
               </div>
-              <div className="h-3 w-full rounded-full bg-gray-100 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -624,7 +487,7 @@ export default function StationDetailPage() {
                   {formatCurrency(parkingFees)}
                 </span>
               </div>
-              <div className="h-3 w-full rounded-full bg-gray-100 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden">
                 <div
                   className="h-full rounded-full"
                   style={{

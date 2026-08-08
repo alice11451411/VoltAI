@@ -292,14 +292,14 @@ export default function OrdersPage() {
   const expandOrder = expandedId ? orders.find((o) => o.id === expandedId) : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* Title */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1C]">{t("orders.title")}</h1>
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-3 gap-5 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
         <div className="bg-white rounded-2xl p-5 shadow-sm">
           <div className="text-xs font-medium text-[#757575] mb-3">{t("orders.stats.total")}</div>
           <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{stats.total}</div>
@@ -316,7 +316,7 @@ export default function OrdersPage() {
 
       {/* Tabs + Search Row */}
       <div className="flex items-center gap-4 mb-4">
-        <div className="flex gap-1 overflow-x-auto">
+        <div className="flex flex-wrap gap-1 overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -346,7 +346,7 @@ export default function OrdersPage() {
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-[#81C784]/10 overflow-hidden mb-6">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full text-sm min-w-[600px]">
             <thead>
               <tr className="border-b border-[#81C784]/10 bg-[#FFFDF5]">
                 {([

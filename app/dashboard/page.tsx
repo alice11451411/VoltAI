@@ -3,14 +3,8 @@
 import { useT } from "@/lib/i18n/context";
 import { useState, useEffect, useMemo } from "react";
 import {
-  Zap,
   Circle,
-  Trophy,
-  AlertTriangle,
   X,
-  Sun,
-  Moon,
-  Sparkles,
   Clock,
 } from "lucide-react";
 import {
@@ -52,7 +46,7 @@ interface ChargingSession {
 function generateRecentSessions(stations: Station[]): ChargingSession[] {
   const sessions: ChargingSession[] = [];
   const now = new Date();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     const station = stations[Math.floor(Math.random() * stations.length)];
     const minsAgo = i * 15 + Math.floor(Math.random() * 30);
     const time = new Date(now.getTime() - minsAgo * 60000);
@@ -92,160 +86,59 @@ export default function DashboardPage() {
   // ── Memoized subsections — avoid re-renders on unrelated state changes ──
 
   const pricingSection = useMemo(() => (
-    <div className="mb-8">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[#F5A623]" />
-          <h2 className="text-sm font-semibold text-[#1C1C1C]">
-            {t("dashboard.pricing.title")}
-          </h2>
-        </div>
-        <span className="inline-flex items-center rounded-full bg-[#4CAF50]/10 px-2.5 py-0.5 text-xs font-medium text-[#4CAF50]">
-          {t("dashboard.pricing.autoOptimized")}
+    <div className="flex flex-wrap items-center gap-3 mb-8">
+      <span className="text-sm font-semibold text-[#1C1C1C] shrink-0">{t("dashboard.pricing.title")}</span>
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center rounded-full bg-[#EF4444]/10 px-3 py-1 text-xs font-semibold text-[#EF4444] whitespace-nowrap">
+          {t("dashboard.pricing.peak")} $0.42/kWh ({t("dashboard.pricing.peakTime")})
+        </span>
+        <span className="inline-flex items-center rounded-full bg-[#F5A623]/10 px-3 py-1 text-xs font-semibold text-[#F5A623] whitespace-nowrap">
+          {t("dashboard.pricing.mid")} $0.35/kWh ({t("dashboard.pricing.midTime")})
+        </span>
+        <span className="inline-flex items-center rounded-full bg-[#4CAF50]/10 px-3 py-1 text-xs font-semibold text-[#4CAF50] whitespace-nowrap">
+          {t("dashboard.pricing.offPeak")} $0.28/kWh ({t("dashboard.pricing.offPeakTime")})
         </span>
       </div>
-      <div className="grid grid-cols-3 gap-3">
-        {/* Peak */}
-        <div className="bg-white rounded-xl p-3 shadow-sm border border-[#81C784]/10">
-          <div className="flex items-center gap-1.5 mb-1">
-            <Zap className="h-4 w-4 text-[#EF4444]" />
-            <span className="text-xs font-medium text-[#757575]">
-              {t("dashboard.pricing.peak")}
-            </span>
-          </div>
-          <div className="text-lg font-bold text-[#EF4444]">
-            $0.42<span className="text-xs font-normal text-[#757575]">/kWh</span>
-          </div>
-          <div className="text-[10px] text-[#757575] mt-0.5">
-            {t("dashboard.pricing.peakTime")} &middot;{" "}
-            {t("dashboard.pricing.aboveBase", { pct: "8" })}
-          </div>
-        </div>
-        {/* Mid */}
-        <div className="bg-white rounded-xl p-3 shadow-sm border border-[#81C784]/10">
-          <div className="flex items-center gap-1.5 mb-1">
-            <Sun className="h-4 w-4 text-[#F5A623]" />
-            <span className="text-xs font-medium text-[#757575]">
-              {t("dashboard.pricing.mid")}
-            </span>
-          </div>
-          <div className="text-lg font-bold text-[#F5A623]">
-            $0.35<span className="text-xs font-normal text-[#757575]">/kWh</span>
-          </div>
-          <div className="text-[10px] text-[#757575] mt-0.5">
-            {t("dashboard.pricing.midTime")} &middot;{" "}
-            {t("dashboard.pricing.baseRate")}
-          </div>
-        </div>
-        {/* Off-peak */}
-        <div className="bg-white rounded-xl p-3 shadow-sm border border-[#81C784]/10">
-          <div className="flex items-center gap-1.5 mb-1">
-            <Moon className="h-4 w-4 text-[#4CAF50]" />
-            <span className="text-xs font-medium text-[#757575]">
-              {t("dashboard.pricing.offPeak")}
-            </span>
-          </div>
-          <div className="text-lg font-bold text-[#4CAF50]">
-            $0.28<span className="text-xs font-normal text-[#757575]">/kWh</span>
-          </div>
-          <div className="text-[10px] text-[#757575] mt-0.5">
-            {t("dashboard.pricing.offPeakTime")} &middot;{" "}
-            {t("dashboard.pricing.belowBase", { pct: "15" })}
-          </div>
-        </div>
-      </div>
+      <span className="inline-flex items-center rounded-full bg-[#4CAF50]/10 px-2.5 py-0.5 text-xs font-medium text-[#4CAF50] ml-auto shrink-0">
+        {t("dashboard.pricing.autoOptimized")}
+      </span>
     </div>
   ), [t]);
 
-  const rankingSection = useMemo(() => (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-      {/* Top Performers */}
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-[#81C784]/10">
-        <div className="flex items-center gap-2 mb-4">
-          <Trophy className="h-4 w-4 text-[#F5A623]" />
-          <h2 className="text-sm font-semibold text-[#1C1C1C]">
-            {t("dashboard.ranking.top")}
-          </h2>
-        </div>
-        <div className="space-y-0">
-          {[...stations]
-            .sort((a, b) => b.dailyRevenue - a.dailyRevenue)
-            .slice(0, 3)
-            .map((s, i) => (
-              <div
-                key={s.id}
-                className="flex items-center justify-between py-2.5 border-b border-[#81C784]/05 last:border-b-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-medium text-[#1C1C1C] truncate">
-                    {getStationDisplayName(s, locale)}
-                  </div>
-                  <div className="text-xs text-[#757575]">
-                    {s.city}, {s.country}
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 ml-3 shrink-0">
-                  <div className="text-right">
-                    <div className="text-sm font-semibold text-[#4CAF50] tabular-nums">
-                      {formatCurrency(s.dailyRevenue)}
-                    </div>
-                    <div className="text-xs text-[#757575]">
-                      {s.utilization}% util.
-                    </div>
-                  </div>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4CAF50]/10 text-xs font-bold text-[#4CAF50]">
-                    {i + 1}
-                  </div>
-                </div>
-              </div>
-            ))}
-        </div>
-      </div>
-
-      {/* Needs Attention */}
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-[#81C784]/10">
-        <div className="flex items-center gap-2 mb-4">
-          <AlertTriangle className="h-4 w-4 text-[#F5A623]" />
-          <h2 className="text-sm font-semibold text-[#1C1C1C]">
-            {t("dashboard.ranking.bottom")}
-          </h2>
-        </div>
-        <div className="space-y-0">
-          {[...stations]
-            .sort((a, b) => a.utilization - b.utilization)
-            .slice(0, 3)
-            .map((s, i) => (
-              <div
-                key={s.id}
-                className="flex items-center justify-between py-2.5 border-b border-[#81C784]/05 last:border-b-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-medium text-[#1C1C1C] truncate">
-                    {getStationDisplayName(s, locale)}
-                  </div>
-                  <div className="text-xs text-[#757575]">
-                    {s.city}, {s.country}
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 ml-3 shrink-0">
-                  <div className="text-right">
-                    <div className="text-sm font-semibold text-[#F5A623] tabular-nums">
-                      {s.utilization}%
-                    </div>
-                    <div className="text-xs text-[#757575]">
-                      {formatCurrency(s.dailyRevenue)}
-                    </div>
-                  </div>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F5A623]/10 text-xs font-bold text-[#F5A623]">
-                    {i + 1}
-                  </div>
-                </div>
-              </div>
-            ))}
-        </div>
+  const rankingSection = useMemo(() => {
+    const top3 = [...stations].sort((a, b) => b.dailyRevenue - a.dailyRevenue).slice(0, 3);
+    const bottom3 = [...stations].sort((a, b) => a.utilization - b.utilization).slice(0, 3);
+    const rankColors = ["#4CAF50", "#81C784", "#A5D6A7"];
+    const warnColors = ["#F5A623", "#F7B84E", "#F9CB74"];
+    return (
+    <div className="bg-white rounded-xl p-5 shadow-sm mb-8">
+      <h2 className="text-sm font-semibold text-[#1C1C1C] mb-4">{t("dashboard.ranking.title")}</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        {top3.map((s, i) => (
+          <div key={s.id} className="bg-[#F5F5F5] rounded-xl p-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-medium text-[#757575]">{t("dashboard.ranking.top")}</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: rankColors[i] }}>{i + 1}</span>
+            </div>
+            <div className="text-sm font-medium text-[#1C1C1C] truncate">{getStationDisplayName(s, locale)}</div>
+            <div className="text-xs text-[#757575]">{s.city}</div>
+            <div className="text-sm font-semibold text-[#4CAF50] tabular-nums mt-1">{formatCurrency(s.dailyRevenue)}</div>
+          </div>
+        ))}
+        {bottom3.map((s, i) => (
+          <div key={s.id} className="bg-[#FFFDF5] rounded-xl p-3">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-medium text-[#757575]">{t("dashboard.ranking.bottom")}</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: warnColors[i] }}>{i + 1}</span>
+            </div>
+            <div className="text-sm font-medium text-[#1C1C1C] truncate">{getStationDisplayName(s, locale)}</div>
+            <div className="text-xs text-[#757575]">{s.city}</div>
+            <div className="text-sm font-semibold text-[#F5A623] tabular-nums mt-1">{s.utilization}% util.</div>
+          </div>
+        ))}
       </div>
     </div>
-  ), [stations, t, locale]);
+  ); }, [stations, t, locale]);
 
   const chartsSection = useMemo(() => (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
@@ -254,7 +147,7 @@ export default function DashboardPage() {
         <h2 className="text-base font-semibold text-[#1C1C1C] mb-4">
           {t("dashboard.chart.load")}
         </h2>
-        <div className="h-72">
+        <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={loadForecast}
@@ -317,7 +210,7 @@ export default function DashboardPage() {
         <h2 className="text-base font-semibold text-[#1C1C1C] mb-4">
           {t("dashboard.chart.revenueByStation")}
         </h2>
-        <div className="h-72">
+        <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={(() => {
@@ -569,7 +462,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* ── Header ─────────────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1C]">

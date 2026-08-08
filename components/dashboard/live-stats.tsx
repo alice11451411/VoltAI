@@ -48,7 +48,7 @@ export function LiveStats() {
   }, [stats !== null]);
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8 stagger">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8 stagger">
       {/* Total Stations */}
       <div className="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-[#81C784]/10">
         <div className="flex items-center gap-3 mb-3">

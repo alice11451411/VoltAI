@@ -1,6 +1,6 @@
 export default function AnalyticsLoading() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* Header skeleton */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
@@ -28,7 +28,7 @@ export default function AnalyticsLoading() {
       {/* Content area skeleton */}
       <div className="space-y-6">
         {/* 4 stat card placeholders */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           <div className="h-28 rounded-2xl bg-[#F5F5F5] animate-pulse" />
           <div className="h-28 rounded-2xl bg-[#F5F5F5] animate-pulse" />
           <div className="h-28 rounded-2xl bg-[#F5F5F5] animate-pulse" />

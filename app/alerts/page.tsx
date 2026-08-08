@@ -270,14 +270,14 @@ export default function AlertsPage() {
 
   if (alerts.length === 0) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex items-center justify-center min-h-[50vh]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8 flex items-center justify-center min-h-[50vh]">
         <p className="text-[#BDBDBD]">{t("alerts.noAlerts")}</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* Title */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1C]">{t("alerts.title")}</h1>
@@ -436,7 +436,7 @@ export default function AlertsPage() {
                       {alert.status === "active" && (
                         <button
                           onClick={(e) => { e.stopPropagation(); handleAcknowledge(alert.id); }}
-                          className="rounded-lg bg-[#2196F3] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1E88E5] transition-colors"
+                          className="rounded-lg bg-[#2196F3] px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium text-white hover:bg-[#1E88E5] transition-colors whitespace-nowrap"
                         >
                           {t("alerts.action.acknowledge")}
                         </button>
@@ -444,7 +444,7 @@ export default function AlertsPage() {
                       {alert.status === "acknowledged" && (
                         <button
                           onClick={(e) => { e.stopPropagation(); handleResolve(alert.id); }}
-                          className="rounded-lg bg-[#4CAF50] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#43A047] transition-colors"
+                          className="rounded-lg bg-[#4CAF50] px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium text-white hover:bg-[#43A047] transition-colors whitespace-nowrap"
                         >
                           {t("alerts.action.resolve")}
                         </button>

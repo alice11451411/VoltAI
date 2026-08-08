@@ -635,7 +635,7 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
         {/* Revenue Quick Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#81C784]/10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#81C784]/10">
           <div className="bg-[#F5F5F5] rounded-xl p-4">
             <div className="text-xs text-[#757575] mb-1">{t("analytics.revenue.average")}</div>
             <div className="text-xl font-bold text-[#1C1C1C]">
@@ -727,7 +727,7 @@ export default function AnalyticsPage() {
   const sessionsContent = useMemo(() => (
     <>
       {/* Session Stats Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#81C784]/10">
           <div className="text-xs text-[#757575] mb-1">{t("analytics.sessions.totalSessions")}</div>
           <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{sessionStats.totalSessions}</div>
@@ -862,7 +862,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#81C784]/10">
           <div className="text-xs text-[#757575] mb-1">{t("analytics.manufacturers.totalBrands")}</div>
           <div className="text-2xl font-bold text-[#1C1C1C] tabular-nums">{BRANDS.length}</div>
@@ -1143,7 +1143,7 @@ export default function AnalyticsPage() {
   ), [brandData, stations, t, locale]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* Header + Time Range */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
@@ -1159,7 +1159,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1 bg-[#F5F5F5] rounded-xl p-1">
+        <div className="flex flex-wrap items-center gap-1 bg-[#F5F5F5] rounded-xl p-1">
           {TIME_RANGE_LABELS.map((tr) => (
             <button
               key={tr.key}
@@ -1178,7 +1178,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Tab Bar */}
-      <div className="flex items-center gap-1 bg-[#F5F5F5] rounded-xl p-1 w-fit mb-8">
+      <div className="flex flex-wrap items-center gap-1 bg-[#F5F5F5] rounded-xl p-1 mb-8">
         <button
           onClick={() => setActiveTab("overview")}
           className={

@@ -267,7 +267,7 @@ export default function FinancePage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
       {/* ---- Header ---- */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
@@ -286,7 +286,7 @@ export default function FinancePage() {
       <div className="mb-8">
         <div className="bg-white rounded-xl shadow-sm p-6">
           <h2 className="text-sm font-semibold text-[#1C1C1C] mb-4">{t("finance.monthly.title")}: {summary.month.replace("-", "/")}</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
             <div className="bg-[#F5F5F5] rounded-lg p-3"><div className="text-xs text-[#757575] mb-1">{t("finance.overview.totalRevenue")}</div><div className="text-base font-bold text-[#1C1C1C] tabular-nums">{formatCurrency(summary.totalRevenue)}</div></div>
             <div className="bg-[#FFFDF5] rounded-lg p-3"><div className="text-xs text-[#757575] mb-1">{t("finance.monthly.cost")}</div><div className="text-base font-bold text-[#F5A623] tabular-nums">-{formatCurrency(summary.electricityCost)}</div></div>
             <div className="bg-[#4CAF50]/5 rounded-lg p-3"><div className="text-xs text-[#757575] mb-1">{t("finance.overview.netProfit")}</div><div className="text-base font-bold text-[#4CAF50] tabular-nums">{formatCurrency(summary.netProfit)}</div></div>

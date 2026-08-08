@@ -71,6 +71,17 @@ body {
 .stagger > *:nth-child(5) { animation-delay: 0.4s; }
 .stagger > *:nth-child(6) { animation-delay: 0.5s; }
 
+/* Alert status transition animation */
+@keyframes alertFlip {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-alert-flip {
+  animation: alertFlip 0.5s ease-in-out;
+}
+
 /* Leaflet override */
 .leaflet-container {
   border-radius: 0.75rem;
