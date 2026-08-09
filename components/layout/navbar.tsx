@@ -157,7 +157,7 @@ export function Navbar() {
           </div>
 
           {/* Navigation links + controls */}
-          <nav className="flex-1 min-h-0 overflow-y-auto p-4 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
+          <nav className="flex-1 min-h-0 overflow-y-auto p-4 overscroll-contain">
             <ul className="space-y-1">
               {links.map((link) => {
                 const isActive =
