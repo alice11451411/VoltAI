@@ -41,6 +41,16 @@ export function Navbar() {
     localStorage.setItem("voltail-font-scale", String(fontScale));
   }, [fontScale]);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileMenuOpen]);
+
   const toggleFontSize = () => {
     setFontScale((prev) => {
       const current = prev ?? 1.0;
@@ -130,12 +140,12 @@ export function Navbar() {
 
         {/* Sidebar panel */}
         <div
-          className={`absolute top-0 left-0 bottom-0 w-64 bg-white shadow-xl flex flex-col transition-transform duration-300 ease-in-out ${
+          className={`absolute top-0 left-0 h-screen w-64 bg-white shadow-xl flex flex-col transition-transform duration-300 ease-in-out ${
             mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
           {/* Header with close button */}
-          <div className="flex items-center justify-between p-4 border-b border-[#81C784]/20">
+          <div className="flex items-center justify-between p-4 border-b border-[#81C784]/20 shrink-0">
             <span className="text-sm font-semibold text-[#1C1C1C]">VoltAI Navigation</span>
             <button
               onClick={() => setMobileMenuOpen(false)}
@@ -146,8 +156,8 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Navigation links */}
-          <nav className="flex-1 overflow-y-auto p-4">
+          {/* Navigation links + controls */}
+          <nav className="flex-1 min-h-0 overflow-y-auto p-4 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
             <ul className="space-y-1">
               {links.map((link) => {
                 const isActive =
@@ -169,26 +179,26 @@ export function Navbar() {
                   </li>
                 );
               })}
+              <li className="pt-2 mt-2 border-t border-[#81C784]/20">
+                <button
+                  onClick={toggleLocale}
+                  className="inline-flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#757575] hover:bg-[#F5A623]/5 hover:text-[#1C1C1C] transition-all"
+                >
+                  <Languages className="h-4 w-4 flex-shrink-0" />
+                  <span>{t("lang.en")} / {t("lang.zh")}</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={toggleFontSize}
+                  className="inline-flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#757575] hover:bg-[#F5A623]/5 hover:text-[#1C1C1C] transition-all"
+                >
+                  <Type className="h-4 w-4 flex-shrink-0" />
+                  <span>{t("nav.fontSize")} · {fontLabel}</span>
+                </button>
+              </li>
             </ul>
           </nav>
-
-          {/* Bottom controls */}
-          <div className="border-t border-[#81C784]/20 p-4 space-y-2">
-            <button
-              onClick={toggleLocale}
-              className="inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#757575] hover:bg-[#F5A623]/10 hover:text-[#F5A623] transition-all border border-[#81C784]/20"
-            >
-              <Languages className="h-4 w-4" />
-              <span>{t("lang.en")} / {t("lang.zh")}</span>
-            </button>
-            <button
-              onClick={toggleFontSize}
-              className="inline-flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#757575] hover:bg-[#F5A623]/10 hover:text-[#F5A623] transition-all border border-[#81C784]/20"
-            >
-              <Type className="h-4 w-4" />
-              <span>{t("nav.fontSize")} ({fontLabel})</span>
-            </button>
-          </div>
         </div>
       </div>
     </header>
